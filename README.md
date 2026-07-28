@@ -7,9 +7,17 @@ GitHub Pages แสดง Google Apps Script Web App อยู่ภายใน
 ## เปิดใช้งาน
 
 - GitHub Pages / PWA: https://basssg.github.io/AI_PROJECT_118/
-- Google Apps Script deployment: https://script.google.com/macros/s/AKfycbw2tAbsmFaMgBMBtQ5csnJYZr9U1WschW1laIHAt2aAQZuI5njHXF2bTqiPt5JnuBugFw/exec
+- Google Apps Script deployment: https://script.google.com/macros/s/AKfycbwCtFPvE1a9mXe6PpTvHkmTfAe-5sRVEnLd0W67_AwJ_T-3u7fhKSZ2pOu2OGOiCMQnwA/exec
 
-รุ่นที่ใช้งานปัจจุบัน: **Hermes SnD v2.1.1 Forward-Test RR 1.10 + Outcome Monitor / Apps Script deployment version 41**
+รุ่นที่ใช้งานปัจจุบัน: **Hermes SnD v2.2.0 Qualified Forward Test + Outcome Monitor / Apps Script deployment version 42**
+
+### Qualified Forward Test v2.2.0
+
+- Entry gate: Zone ≥68, Setup QC ≥74, RR ≥1.10, AI QC ≥60%, touches ≤1.
+- H4 reversal ผ่านได้เฉพาะเมื่อ H4 Momentum ไปทางออเดอร์, H1 Trend ยืนยัน และ M15 ตรงทิศหรือ SIDEWAYS; ไม่ได้เปิด Counter-trend แบบอิสระ
+- Entry distance สูงสุด 4.00 M15 ATR, base width สูงสุด 1.35 ATR และ Pending expiry 180 นาที
+- ถ้าไม่มีโซนตรงข้ามที่สะอาด ระบบใช้ TP สำรอง 1.50R สำหรับ Forward Test ได้ แต่ยังต้องผ่าน AI และ Final QC
+- จำกัดสูงสุด 4 ออเดอร์ต่อวัน โดยไม่บังคับสร้างออเดอร์เมื่อหลักฐานไม่พอ
 
 - แยก `AI QC`, `Zone Quality`, `Setup QC` และ `Proven Accuracy` ออกจากกันชัดเจน; ไม่มีคะแนนใดถูกอ้างเป็น Win Rate
 - Strength ตรวจ Clean Departure จาก displacement, directional purity, body dominance, short wicks และความต่อเนื่องของแท่ง ไม่ดู Impulse/ATR เพียงค่าเดียว
@@ -22,7 +30,7 @@ GitHub Pages แสดง Google Apps Script Web App อยู่ภายใน
 - สแกน FMP และตรวจ Hard Gate ทั้งหมดก่อนเรียก AI; แผนที่ไม่ผ่านยังแสดง Entry/SL/TP แต่ค่า AI เป็นศูนย์
 - เรียก AI เฉพาะ Candidate ที่พร้อมส่งจริง สูงสุด 1 Candidate ต่อรอบ, 320 output tokens, 8 รีวิวแบบเสียเงินต่อวัน และงบ $0.15 ต่อวัน
 - Candidate เดิมและสภาพตลาดเดิมใช้ AI Review ซ้ำได้นาน 60 นาทีโดยไม่เสียเงินเพิ่ม
-- Auto execution จำกัด Entry ไม่เกิน 1.5 ATR และบล็อก H1 momentum ที่สวนแรง
+- Auto execution จำกัด Entry ไม่เกิน 4.0 ATR, จำกัดอายุ Pending 180 นาที และบล็อก H1 momentum ที่สวนแรง
 
 - LINE OA ส่ง Flex Message ดีไซน์ Luxury Trading Terminal พร้อมโลโก้ Hermes, Entry Hero, การ์ด TP/SL, RR, QC%, SCORE และ Market Structure H4/H1/M15/M5 ในรูปแบบกะทัดรัดสำหรับมือถือ
 - Channel Access Token และ Recipient ID เก็บใน Google Apps Script Properties เท่านั้น ไม่อยู่ในหน้าเว็บหรือ GitHub
@@ -46,13 +54,13 @@ GitHub Pages แสดง Google Apps Script Web App อยู่ภายใน
 
 - ใช้ `openai/gpt-5.6-luna-pro` เป็นค่าเริ่มต้น และเลือกต่อรอบได้ 3 โมเดล: Luna Pro, Terra Pro และ Sol Pro
 - Server ตรวจ Allowlist ทุกครั้ง จึงไม่รับชื่อโมเดลอื่นจากการแก้ค่าบน Browser
-- Forward-Test Mode ใช้เกณฑ์เริ่มต้น Zone ≥68, Structural RR ≥1.10, AI confidence ≥68% และ Retest ≤1
+- Qualified Forward-Test Mode ใช้เกณฑ์ Zone ≥68, Setup QC ≥74, RR ≥1.10, AI confidence ≥60% และ Retest ≤1
 - การทดสอบโซนครั้งแรก (`TESTED`, touches=1) และ Momentum M15/M5 ที่เป็น Pullback จะแสดงเป็นคำเตือน ไม่ถูกใช้เป็นเหตุปฏิเสธเพียงอย่างเดียว
-- H4 เป็นกรอบทิศทางหลัก; เมื่อ H1 อยู่ช่วง `SIDEWAYS` จะผ่านได้เฉพาะเมื่อ M15 ยืนยันไปทางเดียวกับ H4 ส่วน H4 สวนทางหรือ Sideway ยังถูกบล็อก
+- H4 เป็นกรอบทิศทางหลัก; H4 สวนทางจะผ่านได้เฉพาะ Qualified Reversal ที่ H4 Momentum, H1 Trend และ M15 ยืนยันตามเงื่อนไข ส่วนการสวนแบบไม่มีหลักฐานยังถูกบล็อก
 - TP1 สมดุลไว้ที่ 3R เมื่อมีพื้นที่ก่อนโซนตรงข้าม และเก็บขอบโซนตรงข้ามไว้เป็น TP2 เพื่อไม่ให้ RR สูงเกินจริง
-- เพดานคำสั่งที่ผ่านคือ 5 แผนต่อวัน ไม่ใช่โควตาบังคับ ระบบจะไม่สร้างออเดอร์ปลอมเมื่อหลักฐานไม่พอ
+- เพดานคำสั่งที่ผ่านคือ 4 แผนต่อวัน ไม่ใช่โควตาบังคับ ระบบจะไม่สร้างออเดอร์ปลอมเมื่อหลักฐานไม่พอ
 - Dashboard แสดง Analysis Funnel 24 ชั่วโมง: จำนวนรอบ, แผนที่สร้างได้, AI Review, แผนที่อนุมัติ, Webhook ที่ส่ง และ Gate ที่ตัดบ่อยที่สุด
-- กฎความปลอดภัยหลักยังอยู่ครบ: TP ต้องมีโครงสร้าง, ราคา/SL/TP ต้องถูกด้าน, โซน `USED_UP`, Retest เกิน 1 ครั้ง, ความเสี่ยง 0.5%, Pending/Position อย่างละไม่เกิน 1 และ Daily Loss Guard 2%
+- กฎความปลอดภัยหลักยังอยู่ครบ: TP ต้องมีโครงสร้างหรือเป็น Forward-Test fallback 1.50R ที่ผ่าน AI/QC, ราคา/SL/TP ต้องถูกด้าน, โซน `USED_UP`, Retest เกิน 1 ครั้ง, ความเสี่ยง 0.5%, Pending/Position อย่างละไม่เกิน 1 และ Daily Loss Guard 2%
 
 - หน้าเว็บแสดงทุกเหตุการณ์ของ Full Pipeline ทั้ง `PASS`, `FAIL`, `STOP`, `BYPASS` และเหตุผล
 - เมื่อสร้าง Candidate ได้ ระบบจะแสดง Best Analysis Plan พร้อม `BUY_LIMIT`/`SELL_LIMIT`, Entry, SL, TP และ RR แม้ผลสุดท้ายเป็น `NO_TRADE`
