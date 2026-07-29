@@ -7,9 +7,18 @@ GitHub Pages แสดง Google Apps Script Web App อยู่ภายใน
 ## เปิดใช้งาน
 
 - GitHub Pages / PWA: https://basssg.github.io/AI_PROJECT_118/
-- Google Apps Script deployment: https://script.google.com/macros/s/AKfycbxFkSss5vshSAHAiun4OF4QBkPDxDVN9j_kWirQBm7Vc0YWXaYtrK3PQoGMtxC9YI2aMQ/exec
+- Google Apps Script deployment: https://script.google.com/macros/s/AKfycbyElpzfhqfa9JdqiHbAQvx82FUprpktNxPOD4y_8S5avP29eddw38Te8jrusoUzM5g-YQ/exec
 
-รุ่นที่ใช้งานปัจจุบัน: **Hermes SnD v2.2.0 Qualified Forward Test + Premium Console / Apps Script deployment version 44**
+รุ่นที่ใช้งานปัจจุบัน: **Hermes SnD v2.2.0 Qualified Forward Test + Mobile Focus Mode / Apps Script deployment version 46**
+
+### Mobile Focus Mode
+
+- หน้าแรกบนมือถือแสดงเฉพาะผลล่าสุด ราคาตลาด และแผน Entry / SL / TP / RR ที่จำเป็น
+- รวม Automation, เหตุผล, หลักฐาน SnD, Pipeline, ประวัติ, สถิติ และเครื่องมือระบบเป็นหมวดพับ–เปิด โดยเปิดได้ทีละหมวด
+- แต่ละหมวดมีสถานะสดแบบย่อ จึงตรวจสุขภาพระบบได้โดยไม่ต้องเปิดรายละเอียดทั้งหมด
+- TP2 และ Risk Policy ยังอยู่ครบในปุ่มรายละเอียดแผนเพิ่มเติม
+- ลดความสูงหน้ามือถือขณะพับทุกหมวดจากประมาณ 10,894px เหลือประมาณ 1,656px
+- ทดสอบจอ 360px, 390px และ 430px แล้ว ไม่มีแนวนอนล้นและไม่มีปุ่มที่เล็กเกินเกณฑ์สัมผัส
 
 ### Premium Console UI
 
