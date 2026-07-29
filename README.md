@@ -7,9 +7,19 @@ GitHub Pages แสดง Google Apps Script Web App อยู่ภายใน
 ## เปิดใช้งาน
 
 - GitHub Pages / PWA: https://basssg.github.io/AI_PROJECT_118/
-- Google Apps Script deployment: https://script.google.com/macros/s/AKfycbwCtFPvE1a9mXe6PpTvHkmTfAe-5sRVEnLd0W67_AwJ_T-3u7fhKSZ2pOu2OGOiCMQnwA/exec
+- Google Apps Script deployment: https://script.google.com/macros/s/AKfycbxFkSss5vshSAHAiun4OF4QBkPDxDVN9j_kWirQBm7Vc0YWXaYtrK3PQoGMtxC9YI2aMQ/exec
 
-รุ่นที่ใช้งานปัจจุบัน: **Hermes SnD v2.2.0 Qualified Forward Test + Outcome Monitor / Apps Script deployment version 42**
+รุ่นที่ใช้งานปัจจุบัน: **Hermes SnD v2.2.0 Qualified Forward Test + Premium Console / Apps Script deployment version 44**
+
+### Premium Console UI
+
+- ปรับ Visual hierarchy ใหม่ทั้ง Desktop, Tablet และ Mobile ด้วย Obsidian / Emerald / Champagne design system
+- ตัด Header ซ้ำของ GitHub launcher หลังโหลดสำเร็จ ทำให้หน้าเว็บเต็มจอเหมือน Native App
+- จัดแผนราคาเป็น 3 คอลัมน์บนจอใหญ่และ 2 คอลัมน์บนมือถือ พร้อมเน้น Entry, SL และ TP ด้วยสีที่อ่านง่าย
+- เปลี่ยนประวัติและ Outcome tables เป็นการ์ดข้อมูลบนมือถือ ไม่ต้องเลื่อนซ้ายขวา
+- เปลี่ยน Timeline เป็นแนวตั้งบนมือถือ และย่อเหตุผลหลักให้เหลือ 4 รายการพร้อมปุ่มเปิดรายละเอียด
+- แก้ Price Map ไม่ให้นำค่า TP2 ที่ว่างไปแสดงเป็นราคา 0.00
+- ทดสอบ Popup แบบรายละเอียด 25 ขั้นตอนแล้ว สามารถเลื่อนและปิดได้บนหน้าจอ 390 × 844
 
 ### Qualified Forward Test v2.2.0
 
