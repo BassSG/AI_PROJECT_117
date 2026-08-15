@@ -7,9 +7,9 @@ GitHub Pages แสดง Google Apps Script Web App อยู่ภายใน
 ## เปิดใช้งาน
 
 - GitHub Pages / PWA: https://basssg.github.io/AI_PROJECT_118/
-- Google Apps Script deployment: https://script.google.com/macros/s/AKfycbyElpzfhqfa9JdqiHbAQvx82FUprpktNxPOD4y_8S5avP29eddw38Te8jrusoUzM5g-YQ/exec
+- Google Apps Script deployment: https://script.google.com/macros/s/AKfycbx7XdDpfu3D9lYot3Aqi_655onl8T0Kx2kVitz1_VHt0H8IQKMsGU-yvhNExukGCWYUFA/exec
 
-รุ่นที่ใช้งานปัจจุบัน: **Hermes SnD v2.2.0 Qualified Forward Test + Mobile Focus Mode / Apps Script deployment version 46**
+รุ่นที่ใช้งานปัจจุบัน: **Hermes SnD v2.3.0 Qualified Forward Test + LINE/Telegram Notifications / Apps Script deployment version 47**
 
 ### Mobile Focus Mode
 
@@ -30,7 +30,7 @@ GitHub Pages แสดง Google Apps Script Web App อยู่ภายใน
 - แก้ Price Map ไม่ให้นำค่า TP2 ที่ว่างไปแสดงเป็นราคา 0.00
 - ทดสอบ Popup แบบรายละเอียด 25 ขั้นตอนแล้ว สามารถเลื่อนและปิดได้บนหน้าจอ 390 × 844
 
-### Qualified Forward Test v2.2.0
+### Qualified Forward Test v2.3.0
 
 - Entry gate: Zone ≥68, Setup QC ≥74, RR ≥1.10, AI QC ≥60%, touches ≤1.
 - H4 reversal ผ่านได้เฉพาะเมื่อ H4 Momentum ไปทางออเดอร์, H1 Trend ยืนยัน และ M15 ตรงทิศหรือ SIDEWAYS; ไม่ได้เปิด Counter-trend แบบอิสระ
@@ -54,6 +54,9 @@ GitHub Pages แสดง Google Apps Script Web App อยู่ภายใน
 - LINE OA ส่ง Flex Message ดีไซน์ Luxury Trading Terminal พร้อมโลโก้ Hermes, Entry Hero, การ์ด TP/SL, RR, QC%, SCORE และ Market Structure H4/H1/M15/M5 ในรูปแบบกะทัดรัดสำหรับมือถือ
 - Channel Access Token และ Recipient ID เก็บใน Google Apps Script Properties เท่านั้น ไม่อยู่ในหน้าเว็บหรือ GitHub
 - หาก LINE ส่งไม่สำเร็จ ระบบจะบันทึก Error แยกต่างหากและไม่เปลี่ยนผล Order ที่ Endpoint รับไปแล้ว
+- Telegram ส่งข้อความ Signal แบบ Premium พร้อม Entry, TP, SL, RR, QC%, SCORE, Zone และ Market Structure เฉพาะหลัง Webhook รับออเดอร์สำเร็จ
+- Telegram Bot Token และ Chat ID เก็บใน Script Properties เท่านั้น พร้อมป้องกันส่งซ้ำด้วย Command ID; ความผิดพลาดของ Telegram ไม่กระทบ Webhook หรือ LINE OA
+- ภาพโปรไฟล์ Telegram ที่สร้างสำหรับ Hermes อยู่ที่ `assets/hermes-telegram-secretary-profile-v1.png`
 
 ### Dual Automation Control
 
